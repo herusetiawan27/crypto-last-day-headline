@@ -53,9 +53,22 @@ function validateHeadline(text: string): void {
   }
 }
 
+// Revision (pass 2): a front-page headline is set in capitals, so the
+// program now refuses anything that is not fully uppercase, and it
+// guards the em dash that separates the news from the denial.
+function validateHeadlineV2(text: string): void {
+  if (text !== text.toUpperCase()) {
+    throw new Error("entry must be set in headline capitals");
+  }
+  if (!text.includes(" — ")) {
+    throw new Error("entry must keep the headline em dash");
+  }
+}
+
 function main(): void {
   validate(ENTRY);
   validateHeadline(ENTRY);
+  validateHeadlineV2(ENTRY);
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, "entry.txt");
@@ -69,6 +82,7 @@ function main(): void {
   }
   validate(back);
   validateHeadline(back);
+  validateHeadlineV2(back);
   console.log(`wrote ${[...ENTRY].length} characters to ${outPath}`);
 }
 
